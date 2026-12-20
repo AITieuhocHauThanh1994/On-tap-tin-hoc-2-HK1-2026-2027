@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="vi" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+    <title>Đề Cương Ôn Tập Học Kì I - Tin Học Khối 2 - Tiểu Học Hậu Thạnh</title>
+    <style>
+        /* =========================================================
+           GIAO DIỆN TƯƠI SÁNG, TƯƠNG THÍCH TỐT TRÊN iOS / iPadOS
+           ========================================================= */
+        :root {
+            --primary: #ea580c;         /* Cam ấm áp, năng động */
+            --primary-light: #fff7ed;
+            --primary-dark: #c2410c;
+            --secondary: #0284c7;       /* Xanh dương tươi vui */
+            --secondary-light: #e0f2fe;
+            --success: #16a34a;         /* Xanh lá đáp án đúng */
+            --success-bg: #dcfce7;
+            --success-border: #86efac;
+            --danger: #dc2626;          /* Đỏ đáp án sai */
+            --danger-bg: #fee2e2;
+            --danger-border: #fca5a5;
+            --bg-body: #fffbeb;         /* Nền kem dịu mắt */
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow: 0 6px 16px rgba(234, 88, 12, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #fffbeb;
+            background-image: radial-gradient(#fde68a 1.2px, transparent 1.2px);
+            background-size: 26px 26px;
+            color: #1e293b;
+            line-height: 1.65;
+            padding-bottom: 50px;
+            padding-bottom: calc(50px + env(safe-area-inset-bottom));
+            font-size: 18px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ẩn / hiện theo trạng thái JavaScript (hỗ trợ iOS Quick Look) */
+        html.no-js .js-only {
+            display: none !important;
+        }
+
+        html.js-enabled .no-js-notice {
+            display: none !important;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 16px;
+            padding-left: calc(16px + env(safe-area-inset-left));
+            padding-right: calc(16px + env(safe-area-inset-right));
+        }
+
+        /* THÔNG BÁO KHI MỞ BẰNG TRÌNH XEM NHANH TRÊN iOS (KHÔNG CHẠY JS) */
+        .no-js-notice {
+            background-color: #eff6ff;
+            border: 3px solid #60a5fa;
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            color: #1e3a8a;
+            font-size: 0.98rem;
+            line-height: 1.55;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+        }
+
+        .no-js-notice strong {
+            color: #1d4ed8;
+        }
+
+        /* HEADER TRƯỜNG HỌC */
+        .school-header {
+            background: #f97316;
+            background: linear-gradient(135deg, #f97316 0%, #fb923c 55%, #fbbf24 100%);
+            color: #ffffff;
+            border-radius: 20px;
+            padding: 24px 18px;
+            text-align: center;
+            box-shadow: 0 8px 22px rgba(234, 88, 12, 0.28);
+            margin-bottom: 18px;
+            border: 4px solid #ffffff;
+        }
+
+        .school-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.25);
+            padding: 6px 20px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 1rem;
+            letter-spacing: 0.6px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .school-header h1 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.16);
+        }
+
+        .school-header h2 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            background: #ffffff;
+            color: #c2410c;
+            display: inline-block;
+            padding: 6px 24px;
+            border-radius: 999px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        /* THANH TIẾN ĐỘ & ĐIỂM SỐ (GHIM KHI CUỘN) */
+        .sticky-stats {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 8px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.97);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            border: 3px solid #fdba74;
+            border-radius: 20px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .stat-box {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 7px 8px;
+            text-align: center;
+        }
+
+        .stat-box.correct {
+            background: #dcfce7;
+            border-color: #86efac;
+            color: #14532d;
+        }
+
+        .stat-box.score {
+            background: #fff7ed;
+            border-color: #fdba74;
+            color: #9a3412;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: block;
+            opacity: 0.9;
+        }
+
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            background-color: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #22c55e;
+            background: linear-gradient(90deg, #f97316, #22c55e);
+            border-radius: 999px;
+            -webkit-transition: width 0.35s ease;
+            transition: width 0.35s ease;
+        }
+
+        /* THANH CÔNG CỤ ĐIỀU KHIỂN */
+        .toolbar {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 16px rgba(234, 88, 12, 0.12);
+            border: 2px solid #fed7aa;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            -webkit-appearance: none;
+            appearance: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            border: none;
+            border-radius: 14px;
+            padding: 12px 16px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            color: #ffffff;
+            -webkit-transition: transform 0.15s ease, box-shadow 0.15s ease;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn:active {
+            -webkit-transform: scale(0.96);
+            transform: scale(0.96);
+        }
+
+        .btn-shuffle {
+            background-color: #f97316;
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(249, 115, 22, 0.35);
+        }
+
+        .btn-sound {
+            background-color: #0284c7;
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+        }
+
+        .btn-sound.muted {
+            background-color: #64748b;
+            box-shadow: none;
+        }
+
+        .btn-download {
+            background-color: #16a34a;
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(22, 163, 74, 0.3);
+        }
+
+        @media (hover: hover) {
+            .btn-shuffle:hover { background-color: #ea580c; }
+            .btn-download:hover { background-color: #15803d; }
+            .option-btn:hover:not(:disabled) {
+                background-color: #e0f2fe;
+                border-color: #38bdf8;
+                transform: translateX(4px);
+            }
+            .step-item:hover { background: #fef3c7; }
+        }
+
+        /* TIÊU ĐỀ PHẦN */
+        .section-banner {
+            background: #0284c7;
+            background: linear-gradient(90deg, #0284c7, #0ea5e9);
+            color: #ffffff;
+            padding: 14px 20px;
+            border-radius: 20px;
+            margin: 22px 0 16px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+        }
+
+        .section-banner.practice-banner {
+            background: #ea580c;
+            background: linear-gradient(90deg, #ea580c, #f97316);
+        }
+
+        .section-banner h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .section-points {
+            background: #ffffff;
+            color: #0369a1;
+            font-weight: 800;
+            padding: 5px 16px;
+            border-radius: 999px;
+            font-size: 0.98rem;
+        }
+
+        .section-points.orange {
+            color: #c2410c;
+        }
+
+        /* THẺ CÂU HỎI */
+        .question-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 16px rgba(234, 88, 12, 0.12);
+            border: 3px solid #f1f5f9;
+            -webkit-transition: border-color 0.25s ease;
+            transition: border-color 0.25s ease;
+        }
+
+        .question-card.answered-correct {
+            border-color: #86efac;
+        }
+
+        .question-card.answered-wrong {
+            border-color: #fca5a5;
+        }
+
+        .q-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .q-number {
+            background-color: #ea580c;
+            color: #ffffff;
+            font-weight: 800;
+            padding: 4px 16px;
+            border-radius: 999px;
+            font-size: 1rem;
+        }
+
+        .question-text {
+            font-size: 1.22rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .options-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .option-btn {
+            -webkit-appearance: none;
+            appearance: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            width: 100%;
+            text-align: left;
+            background-color: #f8fafc;
+            border: 3px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 13px 16px;
+            font-size: 1.12rem;
+            font-family: inherit;
+            color: #1e293b;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            -webkit-transition: background-color 0.16s ease, border-color 0.16s ease;
+            transition: background-color 0.16s ease, border-color 0.16s ease;
+        }
+
+        .option-btn.static-opt {
+            cursor: default;
+        }
+
+        .option-btn:active:not(:disabled):not(.static-opt) {
+            background-color: #e0f2fe;
+            border-color: #38bdf8;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+            opacity: 1;
+            color: #1e293b;
+        }
+
+        .opt-letter {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            border: 3px solid #94a3b8;
+            color: #334155;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.02rem;
+        }
+
+        .opt-content {
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        /* TRẠNG THÁI CHẤM TỨC THÌ */
+        .option-btn.opt-correct,
+        .option-btn.opt-correct:disabled {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+            font-weight: 800;
+        }
+
+        .option-btn.opt-correct .opt-letter {
+            background-color: #16a34a;
+            border-color: #16a34a;
+            color: #ffffff;
+        }
+
+        .option-btn.opt-wrong,
+        .option-btn.opt-wrong:disabled {
+            background-color: #fee2e2;
+            border-color: #dc2626;
+            color: #7f1d1d;
+            font-weight: 800;
+        }
+
+        .option-btn.opt-wrong .opt-letter {
+            background-color: #dc2626;
+            border-color: #dc2626;
+            color: #ffffff;
+        }
+
+        .option-btn.opt-dimmed,
+        .option-btn.opt-dimmed:disabled {
+            opacity: 0.55;
+        }
+
+        /* HỘP ĐÁP ÁN XEM TĨNH (CHỈ DÙNG KHI KHÔNG CHẠY JS) */
+        .static-answer {
+            margin-top: 12px;
+            border: 2px dashed #93c5fd;
+            border-radius: 12px;
+            background-color: #f8fafc;
+            padding: 10px 14px;
+            color: #1e3a8a;
+        }
+
+        .static-answer summary {
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.98rem;
+            list-style: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .static-answer summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .static-answer-body {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #cbd5e1;
+            color: #1e293b;
+            font-size: 0.98rem;
+        }
+
+        /* HỘP PHẢN HỒI ĐÚNG / SAI */
+        .feedback-box {
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            display: none;
+            -webkit-animation: popIn 0.25s ease;
+            animation: popIn 0.25s ease;
+        }
+
+        .feedback-box.show {
+            display: block;
+        }
+
+        .feedback-box.fb-correct {
+            background-color: #f0fdf4;
+            border: 2px solid #86efac;
+            color: #166534;
+        }
+
+        .feedback-box.fb-wrong {
+            background-color: #fef2f2;
+            border: 2px solid #fca5a5;
+            color: #991b1b;
+        }
+
+        .fb-title {
+            font-weight: 800;
+            font-size: 1.12rem;
+            margin-bottom: 4px;
+        }
+
+        .fb-explain {
+            font-size: 1.02rem;
+            color: #1e293b;
+        }
+
+        @-webkit-keyframes popIn {
+            from { opacity: 0; -webkit-transform: translateY(-6px); transform: translateY(-6px); }
+            to { opacity: 1; -webkit-transform: translateY(0); transform: translateY(0); }
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* PHẦN II: THỰC HÀNH */
+        .practice-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 16px rgba(234, 88, 12, 0.12);
+            border: 3px solid #fde68a;
+        }
+
+        .practice-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .practice-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #c2410c;
+        }
+
+        .practice-badge {
+            background-color: #fef3c7;
+            color: #92400e;
+            border: 2px solid #f59e0b;
+            font-weight: 800;
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+        }
+
+        .step-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .step-item {
+            background: #fffbeb;
+            border: 2px solid #fde68a;
+            border-radius: 14px;
+            padding: 13px 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            -webkit-transition: background-color 0.15s ease;
+            transition: background-color 0.15s ease;
+        }
+
+        .step-item.done {
+            background: #f0fdf4;
+            border-color: #86efac;
+        }
+
+        .step-check {
+            width: 24px;
+            height: 24px;
+            accent-color: #16a34a;
+            margin-top: 2px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .step-label {
+            font-weight: 800;
+            color: #ea580c;
+        }
+
+        .example-chip {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-weight: 800;
+            padding: 2px 10px;
+            border-radius: 8px;
+            border: 1px solid #7dd3fc;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 26px;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 20px;
+            border: 3px dashed #fb923c;
+            color: #c2410c;
+            font-weight: 800;
+            font-size: 1.15rem;
+        }
+
+        /* THÔNG BÁO NỔI */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            bottom: calc(24px + env(safe-area-inset-bottom));
+            left: 16px;
+            right: 16px;
+            max-width: 440px;
+            margin: 0 auto;
+            text-align: center;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.96rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            z-index: 999;
+            opacity: 0;
+            -webkit-transform: translateY(20px);
+            transform: translateY(20px);
+            pointer-events: none;
+            -webkit-transition: opacity 0.3s ease, -webkit-transform 0.3s ease;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            -webkit-transform: translateY(0);
+            transform: translateY(0);
+        }
+
+        @media (max-width: 640px) {
+            body { font-size: 16px; }
+            .school-header h1 { font-size: 1.28rem; }
+            .school-header h2 { font-size: 1.08rem; padding: 5px 18px; }
+            .sticky-stats { padding: 10px 10px; border-radius: 16px; }
+            .stat-label { font-size: 0.7rem; }
+            .stat-value { font-size: 1.02rem; }
+            .question-text { font-size: 1.1rem; }
+            .option-btn { font-size: 1rem; padding: 11px 12px; }
+            .opt-letter { width: 32px; height: 32px; font-size: 0.95rem; }
+            .btn { padding: 10px 13px; font-size: 0.92rem; }
+            .btn-group { width: 100%; }
+            .btn-group .btn { flex: 1 1 auto; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 1. TIÊU ĐỀ TRƯỜNG -->
+    <header class="school-header">
+        <div class="school-badge">🏫 Trường Tiểu học Hậu Thạnh</div>
+        <h1>ĐỀ CƯƠNG ÔN TẬP HỌC KÌ I (NĂM HỌC 2026–2027)</h1>
+        <h2>💻 MÔN: TIN HỌC – KHỐI 2</h2>
+    </header>
+
+    <!-- THÔNG BÁO HƯỚNG DẪN CHO iOS QUICK LOOK (TỰ ẨN KHI MỞ BẰNG SAFARI / CHROME) -->
+    <div class="no-js-notice" role="note">
+        📱 <strong>Hướng dẫn mở trên iPhone / iPad:</strong> Em đang xem ở chế độ xem nhanh (chưa hỗ trợ bấm chấm điểm). Em vẫn xem đầy đủ <strong>15 câu hỏi trắc nghiệm</strong> và nhấn <em>“Xem đáp án &amp; giải thích”</em> ở từng câu bên dưới. Để <strong>bấm chọn, tự động chấm điểm và nghe âm thanh</strong>, hãy nhấn nút <strong>Chia sẻ (□↑)</strong> → chọn <strong>Mở trong Safari</strong> (hoặc Chrome).
+    </div>
+
+    <!-- 2. THANH TIẾN ĐỘ & ĐIỂM SỐ (CHỈ HIỆN KHI CÓ JAVASCRIPT) -->
+    <section class="sticky-stats js-only" aria-label="Tiến độ và điểm số">
+        <div class="stats-grid">
+            <div class="stat-box">
+                <span class="stat-label">Đã trả lời</span>
+                <span class="stat-value" id="stat-answered">0 / 15</span>
+            </div>
+            <div class="stat-box correct">
+                <span class="stat-label">Số câu đúng</span>
+                <span class="stat-value" id="stat-correct">0 / 15</span>
+            </div>
+            <div class="stat-box score">
+                <span class="stat-label">Điểm Lý thuyết</span>
+                <span class="stat-value" id="stat-score">0.00 / 5.0</span>
+            </div>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+    </section>
+
+    <!-- THANH NÚT ĐIỀU KHIỂN (CHỈ HIỆN KHI CÓ JAVASCRIPT) -->
+    <section class="toolbar js-only" aria-label="Công cụ điều khiển">
+        <div class="btn-group">
+            <button type="button" class="btn btn-shuffle" id="btn-shuffle">🔀 Trộn đáp án &amp; Làm lại</button>
+            <button type="button" class="btn btn-sound" id="btn-sound">🔊 Âm thanh: BẬT</button>
+        </div>
+        <div>
+            <button type="button" class="btn btn-download" id="btn-download">⬇️ Tải tệp HTML về máy</button>
+        </div>
+    </section>
+
+    <!-- 3. PHẦN I: LÝ THUYẾT (ĐÃ NHÚNG SẴN 15 CÂU HỎI TĨNH ĐỂ iOS QUICK LOOK LUÔN HIỂN THỊ) -->
+    <div class="section-banner">
+        <h3>📝 I. LÝ THUYẾT (TRẮC NGHIỆM)</h3>
+        <span class="section-points">5,0 điểm (15 câu)</span>
+    </div>
+
+    <main id="quiz-container">
+        <article class="question-card" id="static-question-1">
+            <div class="q-header">
+                <span class="q-number">Câu 1</span>
+            </div>
+            <div class="question-text">Khi đặt tay gõ phím, hai ngón cái đặt lên phím nào?</div>
+            <div class="options-list">
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">A</span>
+                    <span class="opt-content">Phím cách</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">B</span>
+                    <span class="opt-content">Phím Shift</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">C</span>
+                    <span class="opt-content">Phím Caps Lock</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">D</span>
+                    <span class="opt-content">Phím Enter</span>
+                </div>
+            </div>
+            <details class="static-answer">
+                <summary>👁️ Xem đáp án &amp; giải thích</summary>
+                <div class="static-answer-body">
+                    <strong>Đáp án đúng: A. Phím cách</strong><br>
+                    <span>Giải thích: Khi đặt tay đúng tư thế, hai ngón cái luôn đặt nhẹ lên phím cách (phím dài nhất ở dưới cùng).</span>
+                </div>
+            </details>
+        </article>
+
+        <article class="question-card" id="static-question-2">
+            <div class="q-header">
+                <span class="q-number">Câu 2</span>
+            </div>
+            <div class="question-text">Hai phím F và J thuộc hàng phím nào?</div>
+            <div class="options-list">
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">A</span>
+                    <span class="opt-content">Hàng phím dưới</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">B</span>
+                    <span class="opt-content">Hàng phím cơ sở</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">C</span>
+                    <span class="opt-content">Hàng phím trên</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">D</span>
+                    <span class="opt-content">Hàng phím số</span>
+                </div>
+            </div>
+            <details class="static-answer">
+                <summary>👁️ Xem đáp án &amp; giải thích</summary>
+                <div class="static-answer-body">
+                    <strong>Đáp án đúng: B. Hàng phím cơ sở</strong><br>
+                    <span>Giải thích: Hai phím có gai (gờ) F và J nằm ở giữa, thuộc hàng phím cơ sở để hai ngón trỏ đặt vào.</span>
+                </div>
+            </details>
+        </article>
+
+        <article class="question-card" id="static-question-3">
+            <div class="q-header">
+                <span class="q-number">Câu 3</span>
+            </div>
+            <div class="question-text">Khi gặp sự cố kẹt phím, em cần làm gì?</div>
+            <div class="options-list">
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">A</span>
+                    <span class="opt-content">Tắt nguồn điện ngay</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">B</span>
+                    <span class="opt-content">Tự tháo phím ra</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">C</span>
+                    <span class="opt-content">Báo cho thầy cô</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">D</span>
+                    <span class="opt-content">Đập mạnh bàn phím</span>
+                </div>
+            </div>
+            <details class="static-answer">
+                <summary>👁️ Xem đáp án &amp; giải thích</summary>
+                <div class="static-answer-body">
+                    <strong>Đáp án đúng: C. Báo cho thầy cô</strong><br>
+                    <span>Giải thích: Khi bàn phím bị kẹt, em không tự sửa mà hãy báo ngay cho thầy cô để được giúp đỡ.</span>
+                </div>
+            </details>
+        </article>
+
+        <article class="question-card" id="static-question-4">
+            <div class="q-header">
+                <span class="q-number">Câu 4</span>
+            </div>
+            <div class="question-text">Phím G trên hàng phím cơ sở do ngón tay nào gõ?</div>
+            <div class="options-list">
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">A</span>
+                    <span class="opt-content">Ngón út trái</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">B</span>
+                    <span class="opt-content">Ngón giữa trái</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">C</span>
+                    <span class="opt-content">Ngón trỏ phải</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">D</span>
+                    <span class="opt-content">Ngón trỏ trái</span>
+                </div>
+            </div>
+            <details class="static-answer">
+                <summary>👁️ Xem đáp án &amp; giải thích</summary>
+                <div class="static-answer-body">
+                    <strong>Đáp án đúng: D. Ngón trỏ trái</strong><br>
+                    <span>Giải thích: Phím G nằm ngay bên phải phím F nên do ngón trỏ tay trái vươn sang gõ.</span>
+                </div>
+            </details>
+        </article>
+
+        <article class="question-card" id="static-question-5">
+            <div class="q-header">
+                <span class="q-number">Câu 5</span>
+            </div>
+            <div class="question-text">Sau khi gõ xong một phím, các ngón tay phải đưa về đâu?</div>
+            <div class="options-list">
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">A</span>
+                    <span class="opt-content">Hàng phím số</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">B</span>
+                    <span class="opt-content">Hàng phím cơ sở</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">C</span>
+                    <span class="opt-content">Hàng phím dưới</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">D</span>
+                    <span class="opt-content">Hàng phím trên</span>
+                </div>
+            </div>
+            <details class="static-answer">
+                <summary>👁️ Xem đáp án &amp; giải thích</summary>
+                <div class="static-answer-body">
+                    <strong>Đáp án đúng: B. Hàng phím cơ sở</strong><br>
+                    <span>Giải thích: Sau khi gõ xong bất kì phím nào, các ngón tay phải quay về vị trí xuất phát ở hàng phím cơ sở.</span>
+                </div>
+            </details>
+        </article>
+
+        <article class="question-card" id="static-question-6">
+            <div class="q-header">
+                <span class="q-number">Câu 6</span>
+            </div>
+            <div class="question-text">Phím nào sau đây thuộc hàng phím trên?</div>
+            <div class="options-list">
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">A</span>
+                    <span class="opt-content">Phím Q, W, E</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">B</span>
+                    <span class="opt-content">Phím A, S, D</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">C</span>
+                    <span class="opt-content">Phím Z, X, C</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">D</span>
+                    <span class="opt-content">Phím F, G, H</span>
+                </div>
+            </div>
+            <details class="static-answer">
+                <summary>👁️ Xem đáp án &amp; giải thích</summary>
+                <div class="static-answer-body">
+                    <strong>Đáp án đúng: A. Phím Q, W, E</strong><br>
+                    <span>Giải thích: Hàng phím trên nằm ngay phía trên hàng phím cơ sở, bắt đầu bằng các phím Q, W, E...</span>
+                </div>
+            </details>
+        </article>
+
+        <article class="question-card" id="static-question-7">
+            <div class="q-header">
+                <span class="q-number">Câu 7</span>
+            </div>
+            <div class="question-text">Phím chữ M thuộc hàng phím nào?</div>
+            <div class="options-list">
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">A</span>
+                    <span class="opt-content">Hàng phím số</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">B</span>
+                    <span class="opt-content">Hàng phím cơ sở</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">C</span>
+                    <span class="opt-content">Hàng phím trên</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">D</span>
+                    <span class="opt-content">Hàng phím dưới</span>
+                </div>
+            </div>
+            <details class="static-answer">
+                <summary>👁️ Xem đáp án &amp; giải thích</summary>
+                <div class="static-answer-body">
+                    <strong>Đáp án đúng: D. Hàng phím dưới</strong><br>
+                    <span>Giải thích: Phím chữ M nằm ở hàng phím dưới cùng của khu vực phím chữ.</span>
+                </div>
+            </details>
+        </article>
+
+        <article class="question-card" id="static-question-8">
+            <div class="q-header">
+                <span class="q-number">Câu 8</span>
+            </div>
+            <div class="question-text">Kết hợp phím Shift với phím chữ giúp em gõ được gì?</div>
+            <div class="options-list">
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">A</span>
+                    <span class="opt-content">Số</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">B</span>
+                    <span class="opt-content">Xuống dòng mới</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">C</span>
+                    <span class="opt-content">Chữ in hoa</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">D</span>
+                    <span class="opt-content">Dấu cách trống</span>
+                </div>
+            </div>
+            <details class="static-answer">
+                <summary>👁️ Xem đáp án &amp; giải thích</summary>
+                <div class="static-answer-body">
+                    <strong>Đáp án đúng: C. Chữ in hoa</strong><br>
+                    <span>Giải thích: Nhấn giữ phím Shift rồi gõ một phím chữ sẽ giúp em gõ được chữ in hoa.</span>
+                </div>
+            </details>
+        </article>
+
+        <article class="question-card" id="static-question-9">
+            <div class="q-header">
+                <span class="q-number">Câu 9</span>
+            </div>
+            <div class="question-text">Trên bàn phím máy tính có bao nhiêu phím Shift?</div>
+            <div class="options-list">
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">A</span>
+                    <span class="opt-content">1 phím Shift</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">B</span>
+                    <span class="opt-content">4 phím Shift</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">C</span>
+                    <span class="opt-content">3 phím Shift</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">D</span>
+                    <span class="opt-content">2 phím Shift</span>
+                </div>
+            </div>
+            <details class="static-answer">
+                <summary>👁️ Xem đáp án &amp; giải thích</summary>
+                <div class="static-answer-body">
+                    <strong>Đáp án đúng: D. 2 phím Shift</strong><br>
+                    <span>Giải thích: Trên bàn phím có 2 phím Shift: một phím bên trái và một phím bên phải.</span>
+                </div>
+            </details>
+        </article>
+
+        <article class="question-card" id="static-question-10">
+            <div class="q-header">
+                <span class="q-number">Câu 10</span>
+            </div>
+            <div class="question-text">Ngón tay nào dùng để nhấn giữ phím Shift bên trái?</div>
+            <div class="options-list">
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">A</span>
+                    <span class="opt-content">Ngón cái trái</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">B</span>
+                    <span class="opt-content">Ngón trỏ trái</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">C</span>
+                    <span class="opt-content">Ngón út trái</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">D</span>
+                    <span class="opt-content">Ngón giữa trái</span>
+                </div>
+            </div>
+            <details class="static-answer">
+                <summary>👁️ Xem đáp án &amp; giải thích</summary>
+                <div class="static-answer-body">
+                    <strong>Đáp án đúng: C. Ngón út trái</strong><br>
+                    <span>Giải thích: Em dùng ngón út tay trái để nhấn giữ phím Shift bên trái khi gõ chữ hoa bằng tay phải.</span>
+                </div>
+            </details>
+        </article>
+
+        <article class="question-card" id="static-question-11">
+            <div class="q-header">
+                <span class="q-number">Câu 11</span>
+            </div>
+            <div class="question-text">Để khởi động phần mềm CuuLongedu trên màn hình, em thao tác thế nào?</div>
+            <div class="options-list">
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">A</span>
+                    <span class="opt-content">Nháy chuột</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">B</span>
+                    <span class="opt-content">Kéo thả biểu tượng</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">C</span>
+                    <span class="opt-content">Nháy đúp chuột</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">D</span>
+                    <span class="opt-content">Nháy nút phải chuột</span>
+                </div>
+            </div>
+            <details class="static-answer">
+                <summary>👁️ Xem đáp án &amp; giải thích</summary>
+                <div class="static-answer-body">
+                    <strong>Đáp án đúng: C. Nháy đúp chuột</strong><br>
+                    <span>Giải thích: Nháy đúp chuột (nhấn nhanh 2 lần nút trái chuột) vào biểu tượng để mở phần mềm CuuLongedu.</span>
+                </div>
+            </details>
+        </article>
+
+        <article class="question-card" id="static-question-12">
+            <div class="q-header">
+                <span class="q-number">Câu 12</span>
+            </div>
+            <div class="question-text">Trong bài Học đếm của CuuLongedu, em làm gì để xếp quả vào hàng?</div>
+            <div class="options-list">
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">A</span>
+                    <span class="opt-content">Kéo thả chuột</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">B</span>
+                    <span class="opt-content">Nháy nút phải</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">C</span>
+                    <span class="opt-content">Nhấn phím Shift</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">D</span>
+                    <span class="opt-content">Gõ phím Enter</span>
+                </div>
+            </div>
+            <details class="static-answer">
+                <summary>👁️ Xem đáp án &amp; giải thích</summary>
+                <div class="static-answer-body">
+                    <strong>Đáp án đúng: A. Kéo thả chuột</strong><br>
+                    <span>Giải thích: Em dùng thao tác kéo thả chuột để di chuyển và xếp các quả vào hàng đúng số lượng.</span>
+                </div>
+            </details>
+        </article>
+
+        <article class="question-card" id="static-question-13">
+            <div class="q-header">
+                <span class="q-number">Câu 13</span>
+            </div>
+            <div class="question-text">Trong cửa sổ Xây dựng từ tiếng Anh, em ghép chữ cái bằng cách nào?</div>
+            <div class="options-list">
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">A</span>
+                    <span class="opt-content">Kéo thả chuột</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">B</span>
+                    <span class="opt-content">Gõ phím Enter</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">C</span>
+                    <span class="opt-content">Nhấn phím Shift</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">D</span>
+                    <span class="opt-content">Nháy chuột phải</span>
+                </div>
+            </div>
+            <details class="static-answer">
+                <summary>👁️ Xem đáp án &amp; giải thích</summary>
+                <div class="static-answer-body">
+                    <strong>Đáp án đúng: A. Kéo thả chuột</strong><br>
+                    <span>Giải thích: Em kéo thả chuột để đưa từng chữ cái vào đúng vị trí ghép thành từ tiếng Anh.</span>
+                </div>
+            </details>
+        </article>
+
+        <article class="question-card" id="static-question-14">
+            <div class="q-header">
+                <span class="q-number">Câu 14</span>
+            </div>
+            <div class="question-text">Khi em ghép đúng từ tiếng Anh, phần mềm phản hồi khích lệ thế nào?</div>
+            <div class="options-list">
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">A</span>
+                    <span class="opt-content">Hiện dấu chấm hỏi</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">B</span>
+                    <span class="opt-content">Hiện khuôn mặt vui</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">C</span>
+                    <span class="opt-content">Xóa hết bài làm</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">D</span>
+                    <span class="opt-content">Tắt màn hình ngay</span>
+                </div>
+            </div>
+            <details class="static-answer">
+                <summary>👁️ Xem đáp án &amp; giải thích</summary>
+                <div class="static-answer-body">
+                    <strong>Đáp án đúng: B. Hiện khuôn mặt vui</strong><br>
+                    <span>Giải thích: Khi ghép đúng từ, phần mềm sẽ hiện khuôn mặt vui để khen ngợi và khích lệ em.</span>
+                </div>
+            </details>
+        </article>
+
+        <article class="question-card" id="static-question-15">
+            <div class="q-header">
+                <span class="q-number">Câu 15</span>
+            </div>
+            <div class="question-text">Để đóng chương trình Nhà bác học nhí, em nháy chuột vào nút nào?</div>
+            <div class="options-list">
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">A</span>
+                    <span class="opt-content">Biểu tượng loa</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">B</span>
+                    <span class="opt-content">Dấu x góc phải</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">C</span>
+                    <span class="opt-content">Phím cách dài</span>
+                </div>
+                <div class="option-btn static-opt">
+                    <span class="opt-letter">D</span>
+                    <span class="opt-content">Dấu trừ góc trái</span>
+                </div>
+            </div>
+            <details class="static-answer">
+                <summary>👁️ Xem đáp án &amp; giải thích</summary>
+                <div class="static-answer-body">
+                    <strong>Đáp án đúng: B. Dấu x góc phải</strong><br>
+                    <span>Giải thích: Để đóng bất kì cửa sổ chương trình nào, em nháy chuột vào nút dấu x ở góc trên bên phải.</span>
+                </div>
+            </details>
+        </article>
+    </main>
+
+    <!-- 4. PHẦN II: THỰC HÀNH -->
+    <div class="section-banner practice-banner">
+        <h3>🖥️ II. THỰC HÀNH</h3>
+        <span class="section-points orange">5,0 điểm</span>
+    </div>
+
+    <section aria-label="Phần thực hành">
+        <!-- Câu 1 Thực hành -->
+        <div class="practice-card">
+            <div class="practice-header">
+                <div class="practice-title">⌨️ Câu 1: Em hãy thực hiện các yêu cầu sau trên máy tính</div>
+                <span class="practice-badge">3,0 điểm</span>
+            </div>
+            <ul class="step-list">
+                <li>
+                    <label class="step-item">
+                        <input type="checkbox" class="step-check">
+                        <span><span class="step-label">a)</span> Khởi động phần mềm <strong>CuuLongedu</strong> trên màn hình nền.</span>
+                    </label>
+                </li>
+                <li>
+                    <label class="step-item">
+                        <input type="checkbox" class="step-check">
+                        <span><span class="step-label">b)</span> Mở phần luyện gõ bàn phím trong <strong>CuuLongedu</strong> và chọn <strong>Bài tập 3 (Hàng phím trên)</strong>.</span>
+                    </label>
+                </li>
+                <li>
+                    <label class="step-item">
+                        <input type="checkbox" class="step-check">
+                        <span><span class="step-label">c)</span> Đặt tay đúng vị trí xuất phát trên <strong>hàng phím cơ sở</strong> và thực hành gõ các phím theo hướng dẫn trên màn hình.</span>
+                    </label>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Câu 2 Thực hành -->
+        <div class="practice-card">
+            <div class="practice-header">
+                <div class="practice-title">📝 Câu 2: Thực hành gõ tên em với phím Shift</div>
+                <span class="practice-badge">2,0 điểm</span>
+            </div>
+            <ul class="step-list">
+                <li>
+                    <label class="step-item">
+                        <input type="checkbox" class="step-check">
+                        <span><span class="step-label">Bước 1:</span> Mở phần mềm <strong>Notepad</strong> trên màn hình.</span>
+                    </label>
+                </li>
+                <li>
+                    <label class="step-item">
+                        <input type="checkbox" class="step-check">
+                        <span><span class="step-label">Bước 2:</span> Sử dụng phím <strong>Shift</strong> để gõ tên của em (không dấu, viết hoa chữ cái đầu mỗi tiếng). Ví dụ: <span class="example-chip">Nguyen Minh Anh</span></span>
+                    </label>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <footer class="footer-note">
+        🌟 CHÚC CÁC EM ÔN TẬP ĐẠT KẾT QUẢ TỐT! 🌟
+    </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+    "use strict";
+
+    // Bật chế độ JavaScript ngay lập tức (ẩn thông báo xem nhanh, hiện thanh công cụ)
+    var rootEl = document.documentElement;
+    if (rootEl.className) {
+        rootEl.className = rootEl.className.replace(/\bno-js\b/g, "js-enabled");
+        if (rootEl.className.indexOf("js-enabled") === -1) {
+            rootEl.className += " js-enabled";
+        }
+    } else {
+        rootEl.className = "js-enabled";
+    }
+
+    /**
+     * DỮ LIỆU 15 CÂU HỎI TRẮC NGHIỆM TIN HỌC KHỐI 2 (Chuẩn ES5 tương thích mọi đời iOS)
+     */
+    var QUESTIONS_DATA = [
+    {
+        "id": 1,
+        "question": "Khi đặt tay gõ phím, hai ngón cái đặt lên phím nào?",
+        "options": [
+            {
+                "text": "Phím cách",
+                "isCorrect": true
+            },
+            {
+                "text": "Phím Enter",
+                "isCorrect": false
+            },
+            {
+                "text": "Phím Shift",
+                "isCorrect": false
+            },
+            {
+                "text": "Phím Caps Lock",
+                "isCorrect": false
+            }
+        ],
+        "explanation": "Khi đặt tay đúng tư thế, hai ngón cái luôn đặt nhẹ lên phím cách (phím dài nhất ở dưới cùng)."
+    },
+    {
+        "id": 2,
+        "question": "Hai phím F và J thuộc hàng phím nào?",
+        "options": [
+            {
+                "text": "Hàng phím cơ sở",
+                "isCorrect": true
+            },
+            {
+                "text": "Hàng phím trên",
+                "isCorrect": false
+            },
+            {
+                "text": "Hàng phím dưới",
+                "isCorrect": false
+            },
+            {
+                "text": "Hàng phím số",
+                "isCorrect": false
+            }
+        ],
+        "explanation": "Hai phím có gai (gờ) F và J nằm ở giữa, thuộc hàng phím cơ sở để hai ngón trỏ đặt vào."
+    },
+    {
+        "id": 3,
+        "question": "Khi gặp sự cố kẹt phím, em cần làm gì?",
+        "options": [
+            {
+                "text": "Báo cho thầy cô",
+                "isCorrect": true
+            },
+            {
+                "text": "Đập mạnh bàn phím",
+                "isCorrect": false
+            },
+            {
+                "text": "Tự tháo phím ra",
+                "isCorrect": false
+            },
+            {
+                "text": "Tắt nguồn điện ngay",
+                "isCorrect": false
+            }
+        ],
+        "explanation": "Khi bàn phím bị kẹt, em không tự sửa mà hãy báo ngay cho thầy cô để được giúp đỡ."
+    },
+    {
+        "id": 4,
+        "question": "Phím G trên hàng phím cơ sở do ngón tay nào gõ?",
+        "options": [
+            {
+                "text": "Ngón trỏ trái",
+                "isCorrect": true
+            },
+            {
+                "text": "Ngón trỏ phải",
+                "isCorrect": false
+            },
+            {
+                "text": "Ngón giữa trái",
+                "isCorrect": false
+            },
+            {
+                "text": "Ngón út trái",
+                "isCorrect": false
+            }
+        ],
+        "explanation": "Phím G nằm ngay bên phải phím F nên do ngón trỏ tay trái vươn sang gõ."
+    },
+    {
+        "id": 5,
+        "question": "Sau khi gõ xong một phím, các ngón tay phải đưa về đâu?",
+        "options": [
+            {
+                "text": "Hàng phím cơ sở",
+                "isCorrect": true
+            },
+            {
+                "text": "Hàng phím trên",
+                "isCorrect": false
+            },
+            {
+                "text": "Hàng phím dưới",
+                "isCorrect": false
+            },
+            {
+                "text": "Hàng phím số",
+                "isCorrect": false
+            }
+        ],
+        "explanation": "Sau khi gõ xong bất kì phím nào, các ngón tay phải quay về vị trí xuất phát ở hàng phím cơ sở."
+    },
+    {
+        "id": 6,
+        "question": "Phím nào sau đây thuộc hàng phím trên?",
+        "options": [
+            {
+                "text": "Phím Q, W, E",
+                "isCorrect": true
+            },
+            {
+                "text": "Phím A, S, D",
+                "isCorrect": false
+            },
+            {
+                "text": "Phím Z, X, C",
+                "isCorrect": false
+            },
+            {
+                "text": "Phím F, G, H",
+                "isCorrect": false
+            }
+        ],
+        "explanation": "Hàng phím trên nằm ngay phía trên hàng phím cơ sở, bắt đầu bằng các phím Q, W, E..."
+    },
+    {
+        "id": 7,
+        "question": "Phím chữ M thuộc hàng phím nào?",
+        "options": [
+            {
+                "text": "Hàng phím dưới",
+                "isCorrect": true
+            },
+            {
+                "text": "Hàng phím trên",
+                "isCorrect": false
+            },
+            {
+                "text": "Hàng phím cơ sở",
+                "isCorrect": false
+            },
+            {
+                "text": "Hàng phím số",
+                "isCorrect": false
+            }
+        ],
+        "explanation": "Phím chữ M nằm ở hàng phím dưới cùng của khu vực phím chữ."
+    },
+    {
+        "id": 8,
+        "question": "Kết hợp phím Shift với phím chữ giúp em gõ được gì?",
+        "options": [
+            {
+                "text": "Chữ in hoa",
+                "isCorrect": true
+            },
+            {
+                "text": "Số",
+                "isCorrect": false
+            },
+            {
+                "text": "Dấu cách trống",
+                "isCorrect": false
+            },
+            {
+                "text": "Xuống dòng mới",
+                "isCorrect": false
+            }
+        ],
+        "explanation": "Nhấn giữ phím Shift rồi gõ một phím chữ sẽ giúp em gõ được chữ in hoa."
+    },
+    {
+        "id": 9,
+        "question": "Trên bàn phím máy tính có bao nhiêu phím Shift?",
+        "options": [
+            {
+                "text": "2 phím Shift",
+                "isCorrect": true
+            },
+            {
+                "text": "1 phím Shift",
+                "isCorrect": false
+            },
+            {
+                "text": "3 phím Shift",
+                "isCorrect": false
+            },
+            {
+                "text": "4 phím Shift",
+                "isCorrect": false
+            }
+        ],
+        "explanation": "Trên bàn phím có 2 phím Shift: một phím bên trái và một phím bên phải."
+    },
+    {
+        "id": 10,
+        "question": "Ngón tay nào dùng để nhấn giữ phím Shift bên trái?",
+        "options": [
+            {
+                "text": "Ngón út trái",
+                "isCorrect": true
+            },
+            {
+                "text": "Ngón trỏ trái",
+                "isCorrect": false
+            },
+            {
+                "text": "Ngón cái trái",
+                "isCorrect": false
+            },
+            {
+                "text": "Ngón giữa trái",
+                "isCorrect": false
+            }
+        ],
+        "explanation": "Em dùng ngón út tay trái để nhấn giữ phím Shift bên trái khi gõ chữ hoa bằng tay phải."
+    },
+    {
+        "id": 11,
+        "question": "Để khởi động phần mềm CuuLongedu trên màn hình, em thao tác thế nào?",
+        "options": [
+            {
+                "text": "Nháy đúp chuột",
+                "isCorrect": true
+            },
+            {
+                "text": "Nháy chuột",
+                "isCorrect": false
+            },
+            {
+                "text": "Kéo thả biểu tượng",
+                "isCorrect": false
+            },
+            {
+                "text": "Nháy nút phải chuột",
+                "isCorrect": false
+            }
+        ],
+        "explanation": "Nháy đúp chuột (nhấn nhanh 2 lần nút trái chuột) vào biểu tượng để mở phần mềm CuuLongedu."
+    },
+    {
+        "id": 12,
+        "question": "Trong bài Học đếm của CuuLongedu, em làm gì để xếp quả vào hàng?",
+        "options": [
+            {
+                "text": "Kéo thả chuột",
+                "isCorrect": true
+            },
+            {
+                "text": "Gõ phím Enter",
+                "isCorrect": false
+            },
+            {
+                "text": "Nhấn phím Shift",
+                "isCorrect": false
+            },
+            {
+                "text": "Nháy nút phải",
+                "isCorrect": false
+            }
+        ],
+        "explanation": "Em dùng thao tác kéo thả chuột để di chuyển và xếp các quả vào hàng đúng số lượng."
+    },
+    {
+        "id": 13,
+        "question": "Trong cửa sổ Xây dựng từ tiếng Anh, em ghép chữ cái bằng cách nào?",
+        "options": [
+            {
+                "text": "Kéo thả chuột",
+                "isCorrect": true
+            },
+            {
+                "text": "Gõ phím Enter",
+                "isCorrect": false
+            },
+            {
+                "text": "Nháy chuột phải",
+                "isCorrect": false
+            },
+            {
+                "text": "Nhấn phím Shift",
+                "isCorrect": false
+            }
+        ],
+        "explanation": "Em kéo thả chuột để đưa từng chữ cái vào đúng vị trí ghép thành từ tiếng Anh."
+    },
+    {
+        "id": 14,
+        "question": "Khi em ghép đúng từ tiếng Anh, phần mềm phản hồi khích lệ thế nào?",
+        "options": [
+            {
+                "text": "Hiện khuôn mặt vui",
+                "isCorrect": true
+            },
+            {
+                "text": "Tắt màn hình ngay",
+                "isCorrect": false
+            },
+            {
+                "text": "Xóa hết bài làm",
+                "isCorrect": false
+            },
+            {
+                "text": "Hiện dấu chấm hỏi",
+                "isCorrect": false
+            }
+        ],
+        "explanation": "Khi ghép đúng từ, phần mềm sẽ hiện khuôn mặt vui để khen ngợi và khích lệ em."
+    },
+    {
+        "id": 15,
+        "question": "Để đóng chương trình Nhà bác học nhí, em nháy chuột vào nút nào?",
+        "options": [
+            {
+                "text": "Dấu x góc phải",
+                "isCorrect": true
+            },
+            {
+                "text": "Dấu trừ góc trái",
+                "isCorrect": false
+            },
+            {
+                "text": "Phím cách dài",
+                "isCorrect": false
+            },
+            {
+                "text": "Biểu tượng loa",
+                "isCorrect": false
+            }
+        ],
+        "explanation": "Để đóng bất kì cửa sổ chương trình nào, em nháy chuột vào nút dấu x ở góc trên bên phải."
+    }
+];
+
+    var LETTERS = ["A", "B", "C", "D"];
+    var shuffledQuestions = [];
+    var userAnswers = {};
+    var soundEnabled = true;
+    var audioCtx = null;
+    var audioUnlocked = false;
+    var toastTimer = null;
+    var initialStaticQuizHtml = "";
+
+    function hasClass(el, cls) {
+        if (!el) return false;
+        return (" " + el.className + " ").indexOf(" " + cls + " ") !== -1;
+    }
+
+    function addClass(el, cls) {
+        if (!el || hasClass(el, cls)) return;
+        el.className = el.className ? el.className + " " + cls : cls;
+    }
+
+    function removeClass(el, cls) {
+        if (!el) return;
+        el.className = (" " + el.className + " ").replace(" " + cls + " ", " ").replace(/^\s+|\s+$/g, "");
+    }
+
+    function isIOSDevice() {
+        var ua = navigator.userAgent || "";
+        return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    }
+
+    // =========================================================
+    // HỆ THỐNG ÂM THANH OFFLINE BẰNG WEB AUDIO API (AN TOÀN CHO iOS)
+    // =========================================================
+    function getAudioContext() {
+        try {
+            if (!audioCtx) {
+                var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return null;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === "suspended" && typeof audioCtx.resume === "function") {
+                var p = audioCtx.resume();
+                if (p && typeof p["catch"] === "function") {
+                    p["catch"](function () {});
+                }
+            }
+            return audioCtx;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function unlockAudioOnFirstGesture() {
+        if (audioUnlocked) return;
+        try {
+            var ctx = getAudioContext();
+            if (!ctx) return;
+            var buffer = ctx.createBuffer(1, 1, 22050);
+            var source = ctx.createBufferSource();
+            source.buffer = buffer;
+            source.connect(ctx.destination);
+            if (typeof source.start === "function") {
+                source.start(0);
+            } else if (typeof source.noteOn === "function") {
+                source.noteOn(0);
+            }
+            audioUnlocked = true;
+        } catch (e) {}
+    }
+
+    function playCorrectSound() {
+        if (!soundEnabled) return;
+        try {
+            var ctx = getAudioContext();
+            if (!ctx) return;
+            var now = ctx.currentTime;
+            var notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+            for (var i = 0; i < notes.length; i++) {
+                var osc = ctx.createOscillator();
+                var gain = ctx.createGain();
+                var t = now + i * 0.09;
+                osc.type = "triangle";
+                osc.frequency.setValueAtTime(notes[i], t);
+
+                gain.gain.setValueAtTime(0.001, t);
+                gain.gain.exponentialRampToValueAtTime(0.22, t + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(t);
+                osc.stop(t + 0.3);
+            }
+        } catch (e) {}
+    }
+
+    function playWrongSound() {
+        if (!soundEnabled) return;
+        try {
+            var ctx = getAudioContext();
+            if (!ctx) return;
+            var now = ctx.currentTime;
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(293.66, now);
+            osc.frequency.linearRampToValueAtTime(277.18, now + 0.22);
+            osc.frequency.setValueAtTime(261.63, now + 0.25);
+            osc.frequency.linearRampToValueAtTime(210.00, now + 0.58);
+
+            var filter = ctx.createBiquadFilter();
+            filter.type = "lowpass";
+            filter.frequency.setValueAtTime(750, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.14, now + 0.03);
+            gain.gain.setValueAtTime(0.12, now + 0.22);
+            gain.gain.setValueAtTime(0.14, now + 0.26);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.62);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.65);
+        } catch (e) {}
+    }
+
+    // Xáo trộn mảng theo thuật toán Fisher-Yates
+    function shuffleArray(array) {
+        var arr = array.slice();
+        for (var i = arr.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = tmp;
+        }
+        return arr;
+    }
+
+    // Chuẩn bị danh sách câu hỏi đã trộn đáp án (không dùng spread ES2018)
+    function prepareQuestions() {
+        shuffledQuestions = [];
+        for (var i = 0; i < QUESTIONS_DATA.length; i++) {
+            var q = QUESTIONS_DATA[i];
+            shuffledQuestions.push({
+                id: q.id,
+                question: q.question,
+                explanation: q.explanation,
+                shuffledOptions: shuffleArray(q.options)
+            });
+        }
+    }
+
+    function findQuestionById(questionId) {
+        for (var i = 0; i < shuffledQuestions.length; i++) {
+            if (shuffledQuestions[i].id === questionId) {
+                return shuffledQuestions[i];
+            }
+        }
+        return null;
+    }
+
+    function findCorrectIndex(options) {
+        for (var i = 0; i < options.length; i++) {
+            if (options[i].isCorrect) {
+                return i;
+            }
+        }
+        return 0;
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+        var toast = document.getElementById("toast");
+        if (!toast) return;
+        toast.textContent = msg;
+        addClass(toast, "show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+            removeClass(toast, "show");
+        }, 2800);
+    }
+
+    function updateStats() {
+        var total = QUESTIONS_DATA.length;
+        var answered = 0;
+        var correct = 0;
+        for (var key in userAnswers) {
+            if (Object.prototype.hasOwnProperty.call(userAnswers, key)) {
+                answered++;
+                if (userAnswers[key].isCorrect) {
+                    correct++;
+                }
+            }
+        }
+        var score = (correct / total) * 5;
+        var elAns = document.getElementById("stat-answered");
+        var elCor = document.getElementById("stat-correct");
+        var elSco = document.getElementById("stat-score");
+        var elBar = document.getElementById("progress-fill");
+
+        if (elAns) elAns.textContent = answered + " / " + total;
+        if (elCor) elCor.textContent = correct + " / " + total;
+        if (elSco) elSco.textContent = score.toFixed(2) + " / 5.0";
+        if (elBar) elBar.style.width = Math.round((answered / total) * 100) + "%";
+    }
+
+    function bindOptionClick(btn, qId, optIdx) {
+        btn.addEventListener("click", function () {
+            unlockAudioOnFirstGesture();
+            handleSelect(qId, optIdx);
+        });
+    }
+
+    function renderQuiz() {
+        var container = document.getElementById("quiz-container");
+        if (!container) return;
+        container.innerHTML = "";
+
+        for (var i = 0; i < shuffledQuestions.length; i++) {
+            var q = shuffledQuestions[i];
+            var answerState = userAnswers[q.id];
+            var isAnswered = Boolean(answerState);
+
+            var card = document.createElement("article");
+            card.className = "question-card";
+            card.id = "question-card-" + q.id;
+            if (isAnswered) {
+                addClass(card, answerState.isCorrect ? "answered-correct" : "answered-wrong");
+            }
+
+            var header = document.createElement("div");
+            header.className = "q-header";
+            header.innerHTML = '<span class="q-number">Câu ' + q.id + '</span>';
+
+            var qText = document.createElement("div");
+            qText.className = "question-text";
+            qText.textContent = q.question;
+
+            var optsList = document.createElement("div");
+            optsList.className = "options-list";
+
+            for (var idx = 0; idx < q.shuffledOptions.length; idx++) {
+                var opt = q.shuffledOptions[idx];
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "option-btn";
+
+                if (isAnswered) {
+                    btn.disabled = true;
+                    if (opt.isCorrect) {
+                        addClass(btn, "opt-correct");
+                    } else if (idx === answerState.selectedIdx) {
+                        addClass(btn, "opt-wrong");
+                    } else {
+                        addClass(btn, "opt-dimmed");
+                    }
+                } else {
+                    bindOptionClick(btn, q.id, idx);
+                }
+
+                btn.innerHTML =
+                    '<span class="opt-letter">' + LETTERS[idx] + '</span>' +
+                    '<span class="opt-content">' + escapeHtml(opt.text) + '</span>';
+                optsList.appendChild(btn);
+            }
+
+            var fbBox = document.createElement("div");
+            fbBox.className = "feedback-box";
+            if (isAnswered) {
+                var correctIdx = findCorrectIndex(q.shuffledOptions);
+                var correctLetter = LETTERS[correctIdx];
+                addClass(fbBox, "show");
+                addClass(fbBox, answerState.isCorrect ? "fb-correct" : "fb-wrong");
+                fbBox.innerHTML = answerState.isCorrect
+                    ? '<div class="fb-title">Giỏi lắm! Chính xác! 🎉</div>' +
+                      '<div class="fb-explain"><strong>Giải thích:</strong> ' + escapeHtml(q.explanation) + '</div>'
+                    : '<div class="fb-title">Chưa đúng rồi! Đáp án đúng là câu ' + correctLetter + '. 😊</div>' +
+                      '<div class="fb-explain"><strong>Giải thích:</strong> ' + escapeHtml(q.explanation) + '</div>';
+            }
+
+            card.appendChild(header);
+            card.appendChild(qText);
+            card.appendChild(optsList);
+            card.appendChild(fbBox);
+            container.appendChild(card);
+        }
+    }
+
+    function handleSelect(questionId, selectedIdx) {
+        if (userAnswers[questionId]) return;
+
+        var qObj = findQuestionById(questionId);
+        if (!qObj) return;
+
+        var isCorrect = Boolean(qObj.shuffledOptions[selectedIdx].isCorrect);
+        userAnswers[questionId] = { selectedIdx: selectedIdx, isCorrect: isCorrect };
+
+        // Cập nhật giao diện và điểm số TRƯỚC khi phát âm thanh để lỗi âm thanh (nếu có) không bao giờ làm kẹt nút
+        var card = document.getElementById("question-card-" + questionId);
+        if (card) {
+            addClass(card, isCorrect ? "answered-correct" : "answered-wrong");
+            var buttons = card.querySelectorAll(".option-btn");
+            for (var idx = 0; idx < buttons.length; idx++) {
+                var btn = buttons[idx];
+                btn.disabled = true;
+                if (qObj.shuffledOptions[idx].isCorrect) {
+                    addClass(btn, "opt-correct");
+                } else if (idx === selectedIdx) {
+                    addClass(btn, "opt-wrong");
+                } else {
+                    addClass(btn, "opt-dimmed");
+                }
+            }
+
+            var fbBox = card.querySelector(".feedback-box");
+            if (fbBox) {
+                var correctIdx = findCorrectIndex(qObj.shuffledOptions);
+                var correctLetter = LETTERS[correctIdx];
+                addClass(fbBox, "show");
+                addClass(fbBox, isCorrect ? "fb-correct" : "fb-wrong");
+                fbBox.innerHTML = isCorrect
+                    ? '<div class="fb-title">Giỏi lắm! Chính xác! 🎉</div>' +
+                      '<div class="fb-explain"><strong>Giải thích:</strong> ' + escapeHtml(qObj.explanation) + '</div>'
+                    : '<div class="fb-title">Chưa đúng rồi! Đáp án đúng là câu ' + correctLetter + '. 😊</div>' +
+                      '<div class="fb-explain"><strong>Giải thích:</strong> ' + escapeHtml(qObj.explanation) + '</div>';
+            }
+        }
+
+        updateStats();
+
+        if (isCorrect) {
+            playCorrectSound();
+        } else {
+            playWrongSound();
+        }
+    }
+
+    function bindPracticeCheckboxes() {
+        var checks = document.querySelectorAll(".step-check");
+        for (var i = 0; i < checks.length; i++) {
+            (function (cb) {
+                cb.addEventListener("change", function () {
+                    var labelEl = cb.parentNode;
+                    if (!labelEl) return;
+                    if (cb.checked) {
+                        addClass(labelEl, "done");
+                    } else {
+                        removeClass(labelEl, "done");
+                    }
+                });
+            })(checks[i]);
+        }
+    }
+
+    // Tải tệp HTML giữ nguyên bản tĩnh bên trong để gửi sang iPhone/iPad vẫn mở được!
+    function downloadHtmlFile() {
+        try {
+            var cloneDoc = document.documentElement.cloneNode(true);
+            cloneDoc.className = "no-js";
+
+            var quizClone = cloneDoc.querySelector("#quiz-container");
+            if (quizClone && initialStaticQuizHtml) {
+                quizClone.innerHTML = initialStaticQuizHtml;
+            }
+
+            var toastClone = cloneDoc.querySelector("#toast");
+            if (toastClone) {
+                removeClass(toastClone, "show");
+                toastClone.textContent = "";
+            }
+
+            var soundClone = cloneDoc.querySelector("#btn-sound");
+            if (soundClone) {
+                removeClass(soundClone, "muted");
+                soundClone.textContent = "🔊 Âm thanh: BẬT";
+            }
+
+            var cbClones = cloneDoc.querySelectorAll(".step-check");
+            for (var i = 0; i < cbClones.length; i++) {
+                cbClones[i].removeAttribute("checked");
+                if (cbClones[i].parentNode) {
+                    removeClass(cbClones[i].parentNode, "done");
+                }
+            }
+
+            var htmlString = "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
+            var blob = new Blob([htmlString], { type: "text/html;charset=utf-8" });
+            var url = URL.createObjectURL(blob);
+
+            var link = document.createElement("a");
+            link.href = url;
+            link.download = "OnTap_TinHoc_Lop2_HauThanh_iOS.html";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(function () {
+                try { URL.revokeObjectURL(url); } catch (e) {}
+            }, 1500);
+
+            if (isIOSDevice()) {
+                showToast("📱 Trên iPhone/iPad: chọn 'Tải về' hoặc bấm Chia sẻ (□↑) → Lưu vào Tệp.");
+            } else {
+                showToast("✅ Đã tải tệp OnTap_TinHoc_Lop2_HauThanh_iOS.html về máy!");
+            }
+        } catch (e) {
+            showToast("📱 Trên iPhone/iPad, nhấn Chia sẻ (□↑) → Lưu vào Tệp để dùng offline!");
+        }
+    }
+
+    function initApp() {
+        var container = document.getElementById("quiz-container");
+        if (container && !initialStaticQuizHtml) {
+            initialStaticQuizHtml = container.innerHTML;
+        }
+
+        // Mở khóa âm thanh khi người dùng chạm lần đầu trên iOS
+        document.addEventListener("touchstart", unlockAudioOnFirstGesture, false);
+
+        prepareQuestions();
+        renderQuiz();
+        updateStats();
+        bindPracticeCheckboxes();
+
+        var btnShuffle = document.getElementById("btn-shuffle");
+        if (btnShuffle) {
+            btnShuffle.addEventListener("click", function () {
+                unlockAudioOnFirstGesture();
+                userAnswers = {};
+                var checks = document.querySelectorAll(".step-check");
+                for (var i = 0; i < checks.length; i++) {
+                    checks[i].checked = false;
+                    if (checks[i].parentNode) {
+                        removeClass(checks[i].parentNode, "done");
+                    }
+                }
+                prepareQuestions();
+                renderQuiz();
+                updateStats();
+                try {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                } catch (e) {
+                    window.scrollTo(0, 0);
+                }
+                showToast("🔀 Đã trộn ngẫu nhiên đáp án và làm mới bài!");
+            });
+        }
+
+        var btnSound = document.getElementById("btn-sound");
+        if (btnSound) {
+            btnSound.addEventListener("click", function () {
+                unlockAudioOnFirstGesture();
+                soundEnabled = !soundEnabled;
+                btnSound.textContent = soundEnabled ? "🔊 Âm thanh: BẬT" : "🔇 Âm thanh: TẮT";
+                if (soundEnabled) {
+                    removeClass(btnSound, "muted");
+                    showToast("🔊 Đã bật âm thanh!");
+                } else {
+                    addClass(btnSound, "muted");
+                    showToast("🔇 Đã tắt âm thanh!");
+                }
+            });
+        }
+
+        var btnDownload = document.getElementById("btn-download");
+        if (btnDownload) {
+            btnDownload.addEventListener("click", downloadHtmlFile);
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+        initApp();
+    }
+})();
+</script>
+
+</body>
+</html>
